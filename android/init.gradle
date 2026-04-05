@@ -1,0 +1,9 @@
+// Gradle init script to work around file locking issues on Windows
+gradle.settingsLoaded { settings ->
+    settings.gradle.startParameter.isConfigureOnDemand = false
+}
+
+gradle.beforeProject { project ->
+    // Ensure proper file handling
+    project.gradle.startParameter.isConfigurationCache = false
+}

@@ -77,6 +77,12 @@ goto fail
 
 set CLASSPATH=
 
+@rem Clean problematic gradle cache on Windows before execution
+if exist "%APP_HOME%\.gradle\8.10.2\dependencies-accessors" (
+  for /d %%G in (%APP_HOME%\.gradle\8.10.2\dependencies-accessors\*) do (
+    rmdir /s /q "%%G" 2>NUL
+  )
+)
 
 @rem Execute Gradle
 "%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
